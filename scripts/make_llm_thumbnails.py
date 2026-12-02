@@ -648,6 +648,72 @@ def llm08_paraphrase(ax):
     ax.text(48, 42, "no shared word, still the nearest dot", fontsize=38, color=CHARCOAL, va="center", **HAND)
 
 
+# Video 09, RAG part 2 (recording of 2026-12-02; course repo llms/04_rag/09_rag_hybrid_rerank.tex): slide 52, the
+# cascade (1,000,000 chunks -> 100 candidates by the bi-encoder, 38 + 82 ms -> 10 survivors by the cross-encoder,
+# 1337 ms -> 3 in the prompt; cross-encoding all 1,000,000: 3.7 hours); slides 56-57, rev 2 (2019, superseded) scores
+# 0.8772 against rev 4's (2024, current) 0.8743; slide 32, the two lists for the milk-testing question (BM25 rank 3,
+# embeddings rank 1), which RRF puts first.
+
+def llm09_cascade(ax):
+    """Visual: slide 52's funnel, bar widths on a log scale, and the 3.7 hours for skipping it."""
+    rows = [("1,000,000", 1_000_000, FLAG_BLUE, "chunks in the index"),
+            ("100", 100, FLAG_BLUE, "bi-encoder: 0.12 s"),
+            ("10", 10, ORANGE, "cross-encoder: 1.3 s"),
+            ("3", 3, GREEN, "into the prompt")]
+    x0, wmax, top, step, h = 48, 700, 505, 92, 68
+    for i, (label, n, color, note) in enumerate(rows):
+        w = 90 + (wmax - 90) * np.log10(n) / 6
+        y = top - i * step
+        ax.add_patch(FancyBboxPatch((x0, y - h / 2), w, h, boxstyle="round,pad=0,rounding_size=10",
+                                    facecolor=color, edgecolor="none", zorder=3))
+        ax.text(x0 + 18, y, label, fontsize=32, color="white", va="center", zorder=4, **LATIN)
+        ax.text(790, y, note, fontsize=30, color=CHARCOAL, va="center", zorder=4, **HAND)
+    ax.text(48, 135, "cross-encode all 1,000,000:", fontsize=34, color=CHARCOAL, va="center", **LATIN)
+    ax.text(730, 135, "3.7 hours", fontsize=50, color=RED, va="center", **LATIN)
+    ax.text(48, 45, "cheap and wide first, expensive and narrow last", fontsize=31, color=CHARCOAL, va="center",
+            **HAND)
+
+
+def llm09_revisions(ax):
+    """Visual: slides 56-57, both revisions answer the question, the superseded one scores higher."""
+    put_image(ax, emoji("\U0001F64B", 300), 88, 530, 70)            # raising hand
+    ax.text(140, 512, "What pressure should the Lori press run at?", fontsize=26, color=GREEN, **HAND)
+    base_y, scale = 120, 2600                                       # bars from 0.80 up, as on the slide
+    ax.text(150, 430, "cosine to the question", fontsize=24, color="#7a7a7a", va="center", **HAND)
+    bars = [(160, 0.8772, RED, "rev 2, 2019", "superseded"), (430, 0.8743, GREEN, "rev 4, 2024", "current")]
+    for x, v, color, name, state in bars:
+        hgt = (v - 0.80) * scale
+        ax.add_patch(FancyBboxPatch((x, base_y), 190, hgt, boxstyle="round,pad=0,rounding_size=8", facecolor=color,
+                                    edgecolor="none", zorder=3))
+        ax.text(x + 95, base_y + hgt + 30, f"{v:.4f}", fontsize=34, color=CHARCOAL, ha="center", va="center",
+                **LATIN)
+        ax.text(x + 95, base_y - 30, name, fontsize=24, color=CHARCOAL, ha="center", va="center", **LATIN)
+        ax.text(x + 95, base_y - 62, state, fontsize=24, color=color, ha="center", va="center", **HAND)
+    ax.plot([110, 680], [base_y, base_y], color="#b9b9b9", lw=2.5, zorder=2)
+    ax.text(740, 330, "the outdated one", fontsize=36, color=RED, va="center", **HAND)
+    ax.text(740, 272, "scores higher", fontsize=36, color=RED, va="center", **HAND)
+    ax.text(740, 165, "relevant is not", fontsize=32, color=CHARCOAL, va="center", **HAND)
+    ax.text(740, 115, "the same as true", fontsize=32, color=CHARCOAL, va="center", **HAND)
+    put_image(ax, emoji("\U0001F9C0", 300), 1170, 420, 120)         # cheese
+
+
+def llm09_rrf(ax):
+    """Visual: slide 32, two ranked lists for one question; the chunk in both lists comes first."""
+    lists = [(48, "BM25", ["PRS-410 spare parts", "ripening cellar", "milk testing"], 2),
+             (580, "embeddings", ["milk testing", "press maintenance", "gloves and knives"], 0)]
+    for x, head, items, hot in lists:
+        ax.text(x, 535, head, fontsize=36, color=CHARCOAL, va="center", **LATIN)
+        bx0, bx1, _, _ = code_box(ax, x, 462, [f"{i + 1}. {s}" for i, s in enumerate(items)], size=23, step=56)
+        ax.add_patch(FancyBboxPatch((bx0 + 8, 462 - hot * 56 - 24), bx1 - bx0 - 16, 48,
+                                    boxstyle="round,pad=0,rounding_size=12", facecolor="none", edgecolor=GREEN,
+                                    lw=4, zorder=5))
+    ax.text(48, 235, "RRF:", fontsize=44, color=CHARCOAL, va="center", **LATIN)
+    ax.text(200, 235, "1. milk testing", fontsize=44, color=GREEN, va="center", **LATIN)
+    ax.text(48, 148, "score = 1/(60 + rank) + 1/(60 + rank)", fontsize=28, color=CHARCOAL, va="center", **MONO)
+    ax.text(48, 55, "being in both lists beats being first in one", fontsize=34, color=CHARCOAL, va="center",
+            **HAND)
+
+
 LESSONS = [
     {"tag": "LLM 01", "title": "Tokenization", "draw": draw_llm01, "out": "LLM01.png"},
     # The user, 2026-11-10: "for thumbnails i like pikachu but pls notice that the ?? are out of the dialog box".
@@ -671,6 +737,10 @@ LESSONS = [
 ]
 
 OPTIONS = {
+    # 2026-12-02: three visual drafts from deck 09's own numbers ([08]'s pick was the visual one).
+    "LLM09": [("llm09_a_cascade", {"tag": "LLM 09", "title": "RAG: Rerank & Fuse", "title_size": 66, "draw": llm09_cascade}),
+              ("llm09_b_revisions", {"tag": "LLM 09", "title": "RAG: Rerank & Fuse", "title_size": 66, "draw": llm09_revisions}),
+              ("llm09_c_rrf", {"tag": "LLM 09", "title": "RAG: Rerank & Fuse", "title_size": 66, "draw": llm09_rrf})],
     # 2026-11-27 (Q3): "Something more visual pls maybe for vector search" over a (press) and b (BM25 0.000).
     "LLM08v": [("llm08_c_nearest", {"tag": "LLM 08", "title": "RAG: Retrieval", "draw": llm08_nearest}),
                ("llm08_d_paraphrase", {"tag": "LLM 08", "title": "RAG: Retrieval", "draw": llm08_paraphrase})],
