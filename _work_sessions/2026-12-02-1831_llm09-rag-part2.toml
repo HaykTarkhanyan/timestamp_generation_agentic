@@ -1,0 +1,44 @@
+title = "LLM [09] RAG part 2: Zoom -> YouTube, one-video cut plan (break as one cut), chapters, review, title, thumbnail drafts"
+date = "2026-12-02"
+time = "18:31"
+areas = ["output/2026-12-02_09-x-Large-Language-Models_W1Dji8WT9fI", "scripts", "thumbnails/llm_options", "final", "PLANNER.md", "../01_python_math_ml_course/_claude_inbox"]
+
+done = [
+  "Zoom: the Dec 2 08:00 PM (Yerevan) card was 'Processing...' at 18:32 and done (1:29:04) by ~18:53; the detail page was an iframe again (frame loop over page.frames()); 113 MB in 28 s, moved to Downloads under Zoom's name, MCP copy deleted",
+  "silencedetect: start silent to 9:07, break 53:07-1:04:26 (680 s). The user: one lecture, not two videos, so the break is a single cut",
+  "Studio: uploaded as '[09] x | Large Language Models' via #upload-icon, not made for kids, Unlisted; 'Checks are taking longer than usual' at ~8 min, complete by ~14 min more; saved; video language already Armenian; yt-dlp: unlisted, 5344 s; captions at 19:45",
+  "Frame sweep every 90 s (60 frames): deck in the PDF viewer, camera-off screen, the tab bar with the course PDF path; nothing private",
+  "Plan: 30 cuts, 29.7 min (1:29:04 -> 0:59:22), 5 unticked suggestions; edges placed with a one-load pause lister (scratch pauses.py); all accepted on the first run",
+  "Drafted on the plan: 52 chapters (verifier valid, boundaries on the topic line, Armenian lint clean, glossary check: only the deliberate English 'embedding'), abstract, 4 titles, description 3495 -> 3823 chars with corrections",
+  "Correctness review against deck 09 and its figures: min 47 the exact-search chart read in seconds (axis is ms), min 53 bits for bytes; minor 1/60 vs 1/61; maybe-ASR rev 4 '2 bar'",
+  "Q1 title '[09] RAG: Hybrid Search, Reranking & Indexes | Large Language Models' set and read back; Q2 both corrections added to final/LLM09.txt",
+  "Thumbnail drafts llm09_a_cascade, llm09_b_revisions, llm09_c_rrf (make_llm_thumbnails.py OPTIONS['LLM09']); Q3: the user picks later",
+  "Course repo inbox note: put the [09] link in rag.qmd's '📺 TBD'",
+]
+
+pending = [
+  "The user reviews the cuts on studio.html and sends the list (studio_cuts_edited_W1Dji8WT9fI.txt download)",
+  "Then: cut_list.py check / to-enter, entry-js batches, diff, Save under DECISIONS #58 (recording on disk: Downloads/GMT20261202-160057_Recording_1920x1080.mp4)",
+  "Remap chapters (remap_chapters.py --from-cuts studio_cuts_v1_plan.txt) and the correction minutes (47, 53 on the plan) to the entered list; if the closing plan / pointer are cut, drop their chapters",
+  "Thumbnail: the user's pick (a cascade / b revisions / c RRF), add to LESSONS, render LLM09.png, set-thumbnail",
+  "After processing: push final/LLM09.txt, check chapters parse, check on the regenerated captions (chapter_caption_lines.py), playlist after Save, Telegram line",
+  "Making [09] public: the user's",
+]
+
+next = "When the user's cut list arrives: check it, enter it, save, remap, then publish metadata after processing."
+
+files = [
+  "output/2026-12-02_09-x-Large-Language-Models_W1Dji8WT9fI/ (content_cuts.json, studio_cuts_v1_plan.txt, review.md, corrections.txt, edited_predicted/)",
+  "scripts/make_llm_thumbnails.py (llm09_cascade, llm09_revisions, llm09_rrf)", "thumbnails/llm_options/llm09_*.png",
+  "final/LLM09.txt", "PLANNER.md", "../01_python_math_ml_course/_claude_inbox/2026-12-02-2355_rag-page-video-09.md",
+]
+
+commits = ["2c828ae"]
+
+notes = """
+The system clock reads WEST; times here are as the clock gave them.
+The Zoom recording list showed the new card's duration only after processing; the detail page was an iframe again
+(as on [08]); 'Download Recording 1' then the dialog's Download inside that frame.
+resolve_materials_url.py --series llm fails for [09] (it maps video NN to llms/NN_*, but RAG lives in 04_rag); used
+the rag.html page as on [08].
+"""
