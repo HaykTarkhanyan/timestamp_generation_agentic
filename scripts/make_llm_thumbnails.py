@@ -714,6 +714,114 @@ def llm09_rrf(ax):
             **HAND)
 
 
+# Round 2 for video 09 (2026-12-03), after "i dont like the thumbails, it can be smthing more illustative as well, no
+# need to be exact staff from lecture": illustrations of the ideas, not the slides' numbers.
+
+def llm09_funnel(ax):
+    """Illustration: a pile of documents into a funnel, a quick search and a careful judge, three into the model."""
+    top_y, neck_y, bot_y = 545, 235, 160
+    xl, xr, nl, nr = 70, 760, 372, 458
+    ax.add_patch(plt.Polygon([(xl, top_y), (xr, top_y), (nr, neck_y), (nr, bot_y), (nl, bot_y), (nl, neck_y)],
+                             closed=True, facecolor="#E6E9F0", edgecolor="#8a93a6", lw=4, zorder=2))
+    rng = np.random.default_rng(509)
+    doc = emoji("\U0001F4C4", 120)
+    cx = (xl + xr) / 2
+    for _ in range(40):                                             # the pile, spilling over the rim
+        y = rng.uniform(430, 575)
+        frac = min(max((top_y - y) / (top_y - neck_y), 0), 1)
+        half = (xr - xl) / 2 * (1 - frac) + (nr - nl) / 2 * frac
+        put_image(ax, doc, rng.uniform(cx - half + 40, cx + half - 40), y, 50)
+    for x, y in [(380, 380), (440, 350), (405, 310), (455, 290), (420, 265)]:
+        put_image(ax, doc, x, y, 44)
+    for x, y in [(415, 118), (470, 92), (525, 70)]:                 # three fall out of the neck
+        put_image(ax, doc, x, y, 48)
+    put_image(ax, emoji("\U0001F916", 300), 625, 70, 95)            # robot
+    ax.text(790, 500, "a million chunks", fontsize=34, color=CHARCOAL, va="center", **LATIN)
+    put_image(ax, emoji("\U0001F50D", 300), 815, 370, 56)           # magnifier
+    ax.text(855, 370, "quick search: 100", fontsize=27, color=CHARCOAL, va="center", **HAND)
+    put_image(ax, emoji("\U0001F9D0", 300), 815, 245, 56)           # monocle
+    ax.text(855, 245, "careful judge: 3", fontsize=27, color=CHARCOAL, va="center", **HAND)
+    ax.text(690, 70, "into the prompt", fontsize=30, color=GREEN, va="center", **HAND)
+
+
+def llm09_judge(ax):
+    """Illustration: hybrid search and reranking as a dog (words), an owl (meaning) and a picky judge."""
+    doc = emoji("\U0001F4C4", 160)
+
+    def fan(cx, cy):
+        for i, dx in enumerate((-38, 0, 38)):
+            put_image(ax, doc, cx + dx, cy - abs(dx) * 0.25, 70)
+
+    put_image(ax, emoji("\U0001F415", 300), 175, 330, 150)          # dog
+    ax.text(60, 470, "sniffs out the words", fontsize=29, color=CHARCOAL, va="center", **HAND)
+    put_image(ax, emoji("\U0001F989", 300), 1105, 330, 170)         # owl
+    ax.text(905, 470, "gets the meaning", fontsize=29, color=CHARCOAL, va="center", **HAND)
+    fan(370, 320)
+    fan(910, 320)
+    for x0, x1 in [(440, 555), (840, 725)]:
+        ax.annotate("", xy=(x1, 330), xytext=(x0, 325),
+                    arrowprops=dict(arrowstyle="-|>", color=CHARCOAL, lw=4, mutation_scale=28))
+    put_image(ax, emoji("\U0001F9D0", 300), 640, 345, 150)          # the judge
+    put_image(ax, doc, 560, 170, 85)
+    put_image(ax, emoji("\U00002B50", 200), 610, 210, 50)           # star
+    ax.text(650, 170, "the reranker picks one", fontsize=29, color=GREEN, va="center", **HAND)
+    ax.text(48, 45, "two searches, one picky judge", fontsize=36, color=CHARCOAL, va="center", **HAND)
+
+
+def carton(ax, x, y, w, h, year):
+    """A milk carton: white body, gable top, a blue band with MILK, the year below it."""
+    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=6", facecolor="white",
+                                edgecolor="#8a93a6", lw=4, zorder=3))
+    g = w * 0.42
+    ax.add_patch(plt.Polygon([(x, y + h), (x + w * 0.12, y + h + g), (x + w * 0.88, y + h + g), (x + w, y + h)],
+                             closed=True, facecolor="#D0D9EF", edgecolor="#8a93a6", lw=4, zorder=3))
+    ax.add_patch(plt.Rectangle((x + w * 0.10, y + h + g - 2), w * 0.80, 18, facecolor="#D0D9EF",
+                               edgecolor="#8a93a6", lw=4, zorder=3))
+    ax.add_patch(plt.Rectangle((x, y + h * 0.52), w, h * 0.24, facecolor=FLAG_BLUE, edgecolor="none", zorder=4))
+    ax.text(x + w / 2, y + h * 0.64, "MILK", fontsize=34, color="white", ha="center", va="center", zorder=5,
+            **LATIN)
+    ax.text(x + w / 2, y + h * 0.28, year, fontsize=42, color=CHARCOAL, ha="center", va="center", zorder=5, **LATIN)
+
+
+def llm09_milk(ax):
+    """Illustration: relevant is not the same as true - the model happily picks the outdated carton."""
+    carton(ax, 150, 120, 200, 250, "2019")
+    carton(ax, 450, 120, 200, 250, "2024")
+    ax.text(250, 415, "OUTDATED", fontsize=30, color=RED, ha="center", va="center", rotation=12, zorder=7,
+            bbox=dict(boxstyle="round,pad=0.25", facecolor="none", edgecolor=RED, lw=4), **LATIN)
+    put_image(ax, emoji("\U0001F916", 300), 1010, 240, 160)         # robot
+    bubble(ax, 760, 400, 470, 110)
+    ax.text(995, 455, "this one matches best!", fontsize=30, color=CHARCOAL, ha="center", va="center", zorder=7,
+            **HAND)
+    ax.annotate("", xy=(365, 300), xytext=(905, 250),
+                arrowprops=dict(arrowstyle="-|>", color=RED, lw=4, ls="--", mutation_scale=30,
+                                connectionstyle="arc3,rad=0.25"), zorder=6)
+    ax.text(48, 45, "relevant is not the same as true", fontsize=36, color=CHARCOAL, va="center", **HAND)
+
+
+def llm09_neighbours(ax):
+    """Illustration: a vector index as neighbourhoods - the question only knocks on doors in its own district."""
+    from matplotlib.patches import Ellipse
+    house = emoji("\U0001F3E0", 120)
+    blobs = [(210, 440), (540, 470), (880, 450), (330, 230), (690, 215), (1040, 260)]
+    fills = FILLS + ["#D5EBDD", "#E8DDF3", "#F8D4DA"]
+    rng = np.random.default_rng(509)
+    pick = 4
+    for i, (bx, by) in enumerate(blobs):
+        ax.add_patch(Ellipse((bx, by), 270, 170, facecolor=fills[i], edgecolor="none", zorder=1))
+        for _ in range(7):
+            a, r = rng.uniform(0, 2 * np.pi), np.sqrt(rng.uniform(0, 1))
+            put_image(ax, house, bx + 100 * r * np.cos(a), by + 55 * r * np.sin(a), 40)
+        if i != pick:                                               # fade the districts nobody visits
+            ax.add_patch(Ellipse((bx, by), 280, 180, facecolor=(1.0, 0.969, 0.925, 0.55), edgecolor="none",
+                                 zorder=6))
+    px, py = blobs[pick]
+    ax.add_patch(Ellipse((px, py), 320, 215, facecolor="none", edgecolor=RED, lw=4, ls="--", zorder=7))
+    put_image(ax, emoji("\U0001F4CD", 300), px + 10, py + 30, 75)   # the question
+    ax.text(px - 175, py + 130, "your question", fontsize=28, color=RED, va="center", zorder=8, **HAND)
+    ax.text(48, 45, "check your neighbourhood, not every house", fontsize=34, color=CHARCOAL, va="center", **HAND)
+
+
 LESSONS = [
     {"tag": "LLM 01", "title": "Tokenization", "draw": draw_llm01, "out": "LLM01.png"},
     # The user, 2026-11-10: "for thumbnails i like pikachu but pls notice that the ?? are out of the dialog box".
@@ -737,6 +845,15 @@ LESSONS = [
 ]
 
 OPTIONS = {
+    # 2026-12-03, round 2 after "i dont like the thumbails, it can be smthing more illustative as well".
+    "LLM09i": [("llm09_d_funnel", {"tag": "LLM 09", "title": "RAG: Rerank & Fuse", "title_size": 66,
+                                   "draw": llm09_funnel}),
+               ("llm09_e_judge", {"tag": "LLM 09", "title": "RAG: Rerank & Fuse", "title_size": 66,
+                                  "draw": llm09_judge}),
+               ("llm09_f_milk", {"tag": "LLM 09", "title": "RAG: Rerank & Fuse", "title_size": 66,
+                                 "draw": llm09_milk}),
+               ("llm09_g_neighbours", {"tag": "LLM 09", "title": "RAG: Rerank & Fuse", "title_size": 66,
+                                       "draw": llm09_neighbours})],
     # 2026-12-02: three visual drafts from deck 09's own numbers ([08]'s pick was the visual one).
     "LLM09": [("llm09_a_cascade", {"tag": "LLM 09", "title": "RAG: Rerank & Fuse", "title_size": 66, "draw": llm09_cascade}),
               ("llm09_b_revisions", {"tag": "LLM 09", "title": "RAG: Rerank & Fuse", "title_size": 66, "draw": llm09_revisions}),
