@@ -842,6 +842,8 @@ LESSONS = [
     {"tag": "LLM 07", "title": "Kargin Agent", "draw": llm07_fishing, "out": "LLM07.png"},
     # The user, 2026-11-27 (Q3): "something more visual pls maybe for vector search" over a/b, then c, the nearest dot.
     {"tag": "LLM 08", "title": "RAG: Retrieval", "draw": llm08_nearest, "out": "LLM08.png"},
+    # The user, 2026-12-03: round 1 (slide numbers) "i dont like", round 2 illustrations -> "09_d_funnel is good".
+    {"tag": "LLM 09", "title": "RAG: Rerank & Fuse", "title_size": 66, "draw": llm09_funnel, "out": "LLM09.png"},
 ]
 
 OPTIONS = {

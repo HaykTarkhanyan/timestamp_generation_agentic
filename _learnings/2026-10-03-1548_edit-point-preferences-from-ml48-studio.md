@@ -343,6 +343,30 @@ frames). Files: `output/2026-11-27_08-x-Large-Language-Models_s7MCThtCnfo/studio
 - 24 new cuts of 0.88-4.3 s, all entered (none under 0.5 s).
 - Entry: dry run + 2 batches (449 + 100 s for 48 cuts), diff identical, saved by Claude under DECISIONS #58.
 
+## LLM [09] RAG part 2 (2026-12-02/03): one video with the break as one cut, every pre-ticked cut kept, 37 micro-cuts
+
+From my 30 cuts (29.7 min) plus 5 unticked suggestions to the user's 67 (30 changed, 37 new, 0 removed), 66 after
+merging 65+66 (7 frames of overlap): 31.5 min removed, 1:29:04 -> 0:57:35 (Studio's dialog = end marker 133,611 - 47,227
+frames). Files: `output/2026-12-02_09-x-Large-Language-Models_W1Dji8WT9fI/studio_cuts_edited.txt` and `studio_cuts_to_enter.txt`.
+
+- **One lecture with a break stays one video** (the user: "it has a break in the middle but its still one leccture,
+  unlike some previous cass dont split it into 2"). The break went as one cut (52:05-1:05:15, 13.2 min) together with
+  "questions?" before it, "we're back, any questions", the appendix news and "you don't ask questions, let's go on".
+- **All my pre-ticked cuts stayed**, including the three asides/false starts ("don't know why I'm saying hard sentences
+  today" 29:39, a false start 33:12, the abandoned late-interaction start 47:56). Unlike [08], where three restart cuts
+  were removed: the difference is that these were stumbles, not content corrections.
+- **Unticked suggestions:** the slide remark ("why did I remove these numbers from the slide", 25:05) was cut; the
+  10^14 -> 10^4 self-correction, the backup-slide pointer and the next-lesson plan stayed; the closing block was split:
+  "next lesson finishes the lectures, graph RAG maybe, then a practical" (1:27:07-1:27:25) cut, the "please do a project
+  on this" push kept.
+- **Lead-ins after a cut went again:** "Օքեյ դե" opening a sentence (14:16, I had kept it as on [08]), "Հա, ըըը" after
+  the break, "բարի" before "also about memory" (only a 0.15 s gap after it), "Հա," at 1:20:14. Cut 36 began 3 s
+  earlier than mine (the trailing "...գտնեն, բայց հա").
+- **37 new cuts of 0.72-5.12 s**: the 2 s+ pauses and lone fillers the timeline marks yellow (as on ML53 and [05]).
+- Entry: this upload stored cuts one frame late (first time on an LLM upload): cut 1 came out 0:10:04:01; deleted it,
+  `entry-js --type-shift -1`, 2 batches (92 + 126 s), diff identical, saved by Claude under DECISIONS #58. The
+  Playwright browser had restarted on the Ուղեղամպրոպ channel: switched through the account menu before entry.
+
 ## Arnak Dalalyan, lesson 10 (2026-10-20): silent writing goes, questions and one-word narration stay
 
 Another channel (Համալսարանական մաթեմատիկա), another lecturer, but the same reading of what a
