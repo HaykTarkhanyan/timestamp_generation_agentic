@@ -1,0 +1,38 @@
+title = "LLM [10] RAG part 3: Zoom -> YouTube, 30-cut plan, 67 chapters, review, title and thumbnail; waiting for the cut list"
+date = "2026-12-12"
+time = "12:13"
+session_id = "83962362-7a8a-4f60-b161-1a733615d20d"
+areas = ["output/2026-12-12_10-x-Large-Language-Models_Ug4bB5vwIYU", "scripts", "thumbnails", "final", "PLANNER.md", "DECISIONS.md", ".claude/skills/lecture-edit-points", "../01_python_math_ml_course/_claude_inbox"]
+
+done = [
+  "Zoom: 'Processing...' at 12:14 and 12:24, ready (1:59:54) at the 12:34 check; the detail page was not an iframe this time, 'Download Recording 1' then the dialog's Download; 160 MB in ~90 s, moved to Downloads under Zoom's name",
+  "Studio: uploaded as '[10] x | Large Language Models', not made for kids, Unlisted. The user: 'the checks are always okay its really unnecessary to wait' -> Save + 'Publish anyway' at 12:51; yt-dlp: unlisted, 7194 s, 25 fps. Rule written into the skill",
+  "Captions at 13:12 (20 min after the Save). Frame sweep every 90 s (80 frames): camera off until ~21:06, nothing private",
+  "Plan: 30 cuts, 1:59:54 -> 1:22:21, 27 unticked suggestions (3 content, 24 pauses of 2-3 s); all edges accepted on the first run thanks to the new scripts/non_essential/list_pauses.py",
+  "67 chapters on the plan (verifier valid, lines read one by one, Armenian lint clean), abstract, 4 titles, description 4,600 chars with corrections",
+  "Correctness review against deck 10 and the web: min 61 (subliminal learning needs the same base model), min 81 (temperature is not the step size)",
+  "Q1 title '[10] RAG: Generation & Evaluation' set; Q2 thumbnail c (the robot grades its own homework) set; Q3 both corrections in; Q4 pauses of 2 s+ cut by default from the next lecture on (DECISIONS #60)",
+  "Course repo inbox note: the [10] link for rag.qmd, and the outdated 'not taught yet' box",
+]
+
+pending = [
+  "The user's cut list from edit_review/studio.html (opened 13:17); then check, to-enter, entry-js, diff, Save (DECISIONS #58)",
+  "After Save: remap the chapters and the corrections' minutes, push the description once processed, recheck on the regenerated captions, add to the playlist",
+  "Preferences learning: an LLM [10] section after the list comes back",
+  "Making [10] public: the user's",
+]
+
+next = "Wait for the cut list, then Studio entry."
+
+files = [
+  "output/2026-12-12_10-x-Large-Language-Models_Ug4bB5vwIYU/ (content_cuts.json, studio_cuts_v1_plan.txt, review.md, corrections.txt, edited_predicted/)",
+  "scripts/non_essential/list_pauses.py", "scripts/find_edit_points.py (--min-silence default 2.0)", "scripts/make_llm_thumbnails.py (llm10_report, llm10_target, llm10_homework)",
+  "thumbnails/LLM10.png", "final/LLM10.txt", "../01_python_math_ml_course/_claude_inbox/2026-12-12-1328_rag-page-video-10.md",
+]
+
+commits = ["00144bf"]
+
+notes = """
+The 7-minute distillation / subliminal learning / emergent misalignment tangent (1:30:49-1:37:44) stays in the plan; only the
+live search for the name is cut. Studio tab open in the Playwright browser on the Metric channel.
+"""

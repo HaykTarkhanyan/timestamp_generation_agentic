@@ -2,7 +2,7 @@
 """Find edit points (cuts) in an unedited lecture recording and build a review page.
 
 Two sources of cuts:
-  1. Silence runs in the audio, >= --min-silence seconds (default 3.0). Each cut
+  1. Silence runs in the audio, >= --min-silence seconds (default 2.0). Each cut
      leaves --pad seconds of pause on both sides, so speech is never clipped.
   2. Content cuts picked from the transcript (<output-dir>/content_cuts.json,
      written by the LLM stage: dead air, "any questions?" + silence, logistics).
@@ -1906,7 +1906,7 @@ def analyse(out_dir: Path, min_silence: float, pad: float, source: Path | None =
 def main():
     ap = argparse.ArgumentParser(description="Find cut points in an unedited lecture and build a review page.")
     ap.add_argument("--output-dir", required=True, type=Path)
-    ap.add_argument("--min-silence", type=float, help="shortest silence to cut, seconds (default 3.0)")
+    ap.add_argument("--min-silence", type=float, help="shortest silence to cut, seconds (default 2.0)")
     ap.add_argument("--pad", type=float, help="pause left on each side of a cut, seconds (default 0.35)")
     ap.add_argument("--report-only", action="store_true", help="rebuild the page and clips from edit_points.json")
     ap.add_argument("--audio", type=Path,
@@ -1943,7 +1943,7 @@ def main():
         return
     if args.report_only and (args.min_silence is not None or args.pad is not None):
         ap.error("--min-silence/--pad only apply to a fresh analysis; --report-only reuses edit_points.json as is")
-    args.min_silence = 3.0 if args.min_silence is None else args.min_silence   # the user's pick, ML48
+    args.min_silence = 2.0 if args.min_silence is None else args.min_silence   # the user's pick, DECISIONS #60
     args.pad = 0.35 if args.pad is None else args.pad
     setup_logging()
     t0 = time.time()

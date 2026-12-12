@@ -2,6 +2,19 @@
 
 Numbered, newest at the top. Superseded entries stay, marked as such.
 
+## 60. Pauses of 2 s and longer are cut by default in the user's own lectures (was 3 s)
+
+- **Decision:** `find_edit_points.py --min-silence` defaults to 2.0, so a cut plan pre-ticks every pause of 2 s+. Other
+  lecturers and the Ուղեղամպրոպ webinars keep their own limits, passed explicitly.
+- **Date / status:** 2026-12-12, active (the user, Q4 on LLM [10]: "Cut them by default"). Replaces the 3 s picked on
+  ML48 (2026-10-03). [10]'s own plan was already open for review at 3 s, with its 2-3 s pauses as one-click suggestions.
+- **Why:** measured on the final cut lists of LLM [07], [08], [09], counting only pauses my plans had left in. The user
+  cut 48 of 77 pauses of 2-3 s (62%; 33 of 58 at 2-2.5 s, 15 of 19 at 2.5-3 s), against 45 of 353 of 1-2 s (13%). Removing a
+  wrong cut is one click on studio.html, adding a missing one is a drag.
+- **Alternatives rejected:** 3 s plus unticked one-click suggestions (my recommendation; built into [10]'s plan); leaving
+  them as yellow marks (as before); 1.5 s (13 of 88 cut at 1.5-2 s).
+- **What would change this:** the user restoring more than half of the 2-3 s cuts on two lectures in a row.
+
 ## 59. Channel transcripts: yt-dlp for public and unlisted, the API for private and as fallback; noise kept but flagged
 
 - **Decision:** `scripts/non_essential/fetch_channel_transcripts.py` takes each video's original auto-caption

@@ -147,9 +147,12 @@ edit to that file.
     -94.1 dB and 61-62 pauses of 3 s+ came out at any threshold from -90 to -65 dB. The log line
     now says how much digital silence was excluded; if a run still finds almost no pauses,
     suspect the floor first.
-- **Default minimum silence: 3 s** (the user's choice). Each cut leaves 0.35 s of pause on each side.
+- **Default minimum silence: 2 s** (the user's choice since LLM [10], 2026-12-12, DECISIONS #60; 3 s before).
+  It is for the user's own lectures. Other lecturers keep their own limits, passed explicitly (Arnak, Papikian,
+  Tserunyan, Vahagn: `--min-silence 4`; Ուղեղամպրոպ webinars: `--min-silence 3`). Each cut leaves 0.35 s of pause
+  on each side. Expect the user to restore about 4 in 10 of the 2-3 s ones.
   At 2 s ML48 needed 68 edits for 16.4 min removed; at 3 s it was 24 edits for 15.2 min.
-- **To cut shorter pauses too**, rerun with `--min-silence 2` (or any value). The analysis
+- **To cut shorter pauses too**, rerun with a lower `--min-silence` (the user rarely wants it: 13% of 1-2 s pauses). The analysis
   only looks at silences at least that long, so the page's minimum-silence menu can raise
   the threshold but never lower it below the value of the run.
 - Clicks under 0.2 s count as silence. Louder ones become "short sound - listen" flags.

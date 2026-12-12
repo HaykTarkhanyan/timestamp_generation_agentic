@@ -919,6 +919,8 @@ LESSONS = [
     {"tag": "LLM 08", "title": "RAG: Retrieval", "draw": llm08_nearest, "out": "LLM08.png"},
     # The user, 2026-12-03: round 1 (slide numbers) "i dont like", round 2 illustrations -> "09_d_funnel is good".
     {"tag": "LLM 09", "title": "RAG: Rerank & Fuse", "title_size": 66, "draw": llm09_funnel, "out": "LLM09.png"},
+    # The user, 2026-12-12 (Q2): c, the robot grading its own homework, over the report card and the wrong target.
+    {"tag": "LLM 10", "title": "RAG: Evaluation", "title_size": 74, "draw": llm10_homework, "out": "LLM10.png"},
 ]
 
 OPTIONS = {
