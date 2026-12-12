@@ -367,6 +367,28 @@ frames). Files: `output/2026-12-02_09-x-Large-Language-Models_W1Dji8WT9fI/studio
   `entry-js --type-shift -1`, 2 batches (92 + 126 s), diff identical, saved by Claude under DECISIONS #58. The
   Playwright browser had restarted on the Ուղեղամպրոպ channel: switched through the account menu before entry.
 
+## LLM [10] RAG part 3 (2026-12-12): nothing removed, all three unticked suggestions cut, the filler goes with the pause
+
+From my 30 cuts (37.5 min) plus 27 unticked suggestions to the user's 67 (23 changed, 37 new, 0 removed), nothing to merge:
+40.1 min removed, 1:59:54 -> 1:19:46 (Studio's dialog = end marker 179,852 - 60,180 frames). Files:
+`output/2026-12-12_10-x-Large-Language-Models_Ug4bB5vwIYU/studio_cuts_edited.txt` and `studio_cuts_to_enter.txt`.
+
+- **All 30 planned cuts stayed**, the dropped explanation at 0:42:18 (pre-ticked "your call") included.
+- **All three unticked content suggestions were cut**, unlike most of them on [05]-[09]:
+  - the slide pointer "a few more points on checking citations automatically" (0:48:27, 17 s; pointers stayed on [08]/[09]);
+  - the muddled first try at hit rate, "sorry... no, that wasn't well put" (1:01:11, 30 s). It restarts with a clean
+    explanation, so it is a false start, not a correction: those can be pre-ticked ([09] kept all three of these cuts too);
+  - the personal aside "each lecture took two hours, I had planned one" (1:56:34, 23 s).
+- **15 of the 24 unticked 2-3 s pauses were added** (63%, the rate on [07]-[09]; DECISIONS #60 now pre-ticks them).
+- **The lone filler next to a pause goes with it.** About 25 of the 37 new cuts hold 0.3-1.7 s of sound, "Ըըը", "Հա", "հա բայց",
+  "ու հա": the user cuts pause + filler (+ second pause) in one piece, also when no single pause reaches 2 s (0:30:37, 0:46:43,
+  1:49:55). A pause cut should run on over a lone filler up to the next word; `find_edit_points.py` doesn't do that yet.
+- **Lead-ins:** cut 1 now also takes "ժողովուրդ, ոնց որ" (starts at "նախորդ լեկցիայի դրությամբ"), so on [10] the greeting went
+  too, while [08] kept "ժողովուրդ". Two cuts under 0.7 s in the first sentences close hesitation gaps. Kept: "օքեյ, ու մեր պրոմտը"
+  (my cut 5 ended 1.6 s later) and "I just forgot the name" before the subliminal learning search (cut 47 starts 2 s later).
+- **The 7-minute tangent** (distillation, subliminal learning, emergent misalignment) stayed whole, as content tangents do.
+- Entry: dry run + 2 batches (68 + 76 s for 67 cuts), no frame shift this time, diff identical, saved by Claude under DECISIONS #58.
+
 ## Arnak Dalalyan, lesson 10 (2026-10-20): silent writing goes, questions and one-word narration stay
 
 Another channel (Համալսարանական մաթեմատիկա), another lecturer, but the same reading of what a
