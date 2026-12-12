@@ -822,6 +822,81 @@ def llm09_neighbours(ax):
     ax.text(48, 45, "check your neighbourhood, not every house", fontsize=34, color=CHARCOAL, va="center", **HAND)
 
 
+# Video 10, RAG part 3 (recording of 2026-12-12; course repo llms/04_rag/10_rag_generation_eval.tex): the cold open
+# (slides 2-4, 60: every retrieval number near perfect, the answer wrong) and slide 58 ("marking its own homework").
+# Illustrations only, as picked for [08] and [09].
+
+def llm10_report(ax):
+    """Illustration: a straight-A report card next to the wrong answer."""
+    ax.add_patch(FancyBboxPatch((70, 110), 520, 440, boxstyle="round,pad=0,rounding_size=16", facecolor="white",
+                                edgecolor="#8a93a6", lw=4, zorder=2))
+    ax.text(330, 505, "report card", fontsize=34, color=CHARCOAL, ha="center", va="center", zorder=4, **HAND)
+    ax.plot([100, 560], [470, 470], color="#c9cfdb", lw=3, zorder=3)
+    for i, (name, mark) in enumerate([("found it", "A+"), ("put it first", "A+"), ("cited a source", "A+")]):
+        y = 410 - i * 82
+        ax.text(105, y, name, fontsize=32, color=CHARCOAL, va="center", zorder=4, **LATIN)
+        ax.text(555, y, mark, fontsize=42, color=GREEN, va="center", ha="right", zorder=4, **HAND)
+    ax.plot([100, 560], [200, 200], color="#c9cfdb", lw=3, zorder=3)
+    ax.text(105, 155, "right answer", fontsize=32, color=CHARCOAL, va="center", zorder=4, **LATIN)
+    ax.text(545, 155, "F", fontsize=50, color=RED, va="center", ha="right", zorder=4, **HAND)
+    marker_circle(ax, (492, 556, 125, 185), sx=0.66, sy=0.68)
+    put_image(ax, emoji("\U0001F916", 300), 900, 265, 230)         # robot
+    ax.add_patch(FancyBboxPatch((690, 440), 500, 105, boxstyle="round,pad=0,rounding_size=32", facecolor="white",
+                                edgecolor="#c9cfdb", lw=2.5, zorder=3))
+    ax.add_patch(plt.Polygon([(870, 443), (930, 443), (900, 402)], closed=True, facecolor="white",
+                             edgecolor="none", zorder=4))         # the tail, down to the robot
+    ax.plot([870, 900, 930], [441, 402, 441], color="#c9cfdb", lw=2.5, zorder=4)
+    ax.text(940, 492, "but I got all A's!", fontsize=34, color=CHARCOAL, ha="center", va="center", zorder=7,
+            **HAND)
+    ax.text(70, 48, "good scores, wrong answer", fontsize=36, color=CHARCOAL, va="center", **HAND)
+
+
+def target(ax, cx, cy, r, colors, zorder=2):
+    """An archery target: rings from the outside in."""
+    for k, c in enumerate(colors):
+        ax.add_patch(plt.Circle((cx, cy), r * (1 - k / len(colors)), facecolor=c, edgecolor="#8a93a6", lw=2,
+                                zorder=zorder + 0.1 * k))
+
+
+def llm10_target(ax):
+    """Illustration: arrows grouped perfectly in the bullseye of the wrong target."""
+    r, cy = 190, 330
+    rings = ["white", "#D0D9EF", "white", "#F8D4DA", RED]
+    target(ax, 330, cy, r, rings)
+    target(ax, 930, cy, r, ["white", "#D5EBDD", "white", "#D5EBDD", GREEN])
+    for tx, ty, deg in [(322, cy + 14, 78), (344, cy + 2, 38), (326, cy - 16, -2)]:  # three arrows in the bullseye
+        d = np.array([np.cos(np.radians(deg)), np.sin(np.radians(deg))])
+        n, tip = np.array([-d[1], d[0]]), np.array([tx, ty])
+        end = tip + 175 * d
+        ax.plot(*zip(tip, end), color=CHARCOAL, lw=6, solid_capstyle="round", zorder=6)
+        for side in (1, -1):                                        # two feathers, swept back
+            ax.add_patch(plt.Polygon([end - 48 * d, end - 30 * d + side * 18 * n, end + 14 * d + side * 18 * n, end],
+                                     closed=True, facecolor=ORANGE, edgecolor=CHARCOAL, lw=1.5, zorder=7))
+    ax.text(330, 108, "every metric: 10/10", fontsize=30, color=RED, ha="center", va="center", **HAND)
+    ax.text(930, 108, "the right answer", fontsize=30, color=GREEN, ha="center", va="center", **HAND)
+    put_image(ax, emoji("\U0001F916", 300), 632, 300, 120)         # robot, proud between the two
+    ax.text(48, 42, "a perfect score on the wrong target", fontsize=36, color=CHARCOAL, va="center", **HAND)
+
+
+def llm10_homework(ax):
+    """Illustration: LLM-as-judge with the same model - the robot marks its own homework."""
+    ax.add_patch(FancyBboxPatch((420, 120), 440, 420, boxstyle="round,pad=0,rounding_size=10", facecolor="white",
+                                edgecolor="#8a93a6", lw=4, zorder=2))
+    ax.text(640, 498, "homework", fontsize=32, color=CHARCOAL, ha="center", va="center", zorder=4, **HAND)
+    for i in range(4):
+        y = 440 - i * 58
+        ax.plot([455, 455 + [310, 270, 325, 230][i]], [y, y], color="#b9c0cf", lw=7, solid_capstyle="round", zorder=3)
+    ax.text(640, 182, "A+", fontsize=70, color=RED, ha="center", va="center", rotation=10, zorder=5, **HAND)
+    marker_circle(ax, (562, 720, 144, 224), sx=0.60, sy=0.66)
+    put_image(ax, emoji("\U0001F916", 300), 215, 320, 210)         # the student
+    put_image(ax, emoji("\U0001F916", 300), 1065, 320, 210)        # the teacher, the same robot
+    put_image(ax, emoji("\U0001F393", 300), 1065, 448, 130)        # graduation cap
+    put_image(ax, emoji("\U0000270F", 300), 925, 235, 85)          # pencil
+    ax.text(215, 170, "writes it", fontsize=32, color=CHARCOAL, ha="center", va="center", **HAND)
+    ax.text(1065, 170, "grades it", fontsize=32, color=CHARCOAL, ha="center", va="center", **HAND)
+    ax.text(48, 48, "who checks the judge?", fontsize=38, color=CHARCOAL, va="center", **HAND)
+
+
 LESSONS = [
     {"tag": "LLM 01", "title": "Tokenization", "draw": draw_llm01, "out": "LLM01.png"},
     # The user, 2026-11-10: "for thumbnails i like pikachu but pls notice that the ?? are out of the dialog box".
@@ -847,6 +922,10 @@ LESSONS = [
 ]
 
 OPTIONS = {
+    # 2026-12-12: illustrations from the start ([08] and [09] both ended on the illustrated round).
+    "LLM10": [(name, {"tag": "LLM 10", "title": "RAG: Evaluation", "title_size": 74, "draw": draw})
+              for name, draw in [("llm10_a_report", llm10_report), ("llm10_b_target", llm10_target),
+                                 ("llm10_c_homework", llm10_homework)]],
     # 2026-12-03, round 2 after "i dont like the thumbails, it can be smthing more illustative as well".
     "LLM09i": [("llm09_d_funnel", {"tag": "LLM 09", "title": "RAG: Rerank & Fuse", "title_size": 66,
                                    "draw": llm09_funnel}),

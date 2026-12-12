@@ -41,9 +41,10 @@ What worked on ML55 (2026-10-28; Zoom processing took ~1 h for a 1:56 lecture):
   another session may have left Studio on umath). Create -> "Upload videos" -> `setInputFiles` on the
   dialog's `input[type=file]`; title `#title-textarea #textbox` (Ctrl+A, type); radio "No, it's not
   made for kids"; `#next-button` x3; radio "Unlisted".
-- **Saving before the checks finish** brings "We're still checking your content" with "Publish
-  anyway" / "Go back". Go back; the video is "Saved as private" meanwhile. ~10 min after the upload
-  the footer read "Checks complete. No issues found." and Save went through without the warning.
+- **Don't wait for YouTube's checks** (the user, LLM [10], 2026-12-12: "the checks are always okay its
+  really unnecessary to wait"). Once the upload has reached 100%, with Unlisted selected, press Save; the
+  "We're still checking your content" dialog then offers "Publish anyway" / "Got it": take "Publish anyway". Saving
+  earlier than that is untested. Before, I waited 10-25 min for "Checks complete", and the captions wait for the Save.
 - A Google survey iframe (`#google-hats-survey`) can cover Save: click its "No thanks".
 - Studio then says "Video published" even for Unlisted: verify with
   `yt-dlp --print "%(availability)s"` (ML55: `unlisted`).
@@ -56,8 +57,8 @@ What changed on LLM [02]/[03] (2026-11-09, one recording holding two lessons, up
   name in a background loop (exists, then size stable), then `mv -n` it to `Downloads/` under Zoom's
   own name. 489 MB in 81 s. The recording was 2560x1440 this time, not 1920x1080.
 - **A lesson pair goes up as two uploads of the same recording**, in two Studio tabs at once (Create ->
-  Upload in each). Checks finished ~15 min after the upload; save each tab when its own footer says
-  "Checks complete. No issues found."
+  Upload in each). Save each tab once its own upload is done, without
+  waiting for the checks (see above).
   - **Upload a renamed copy for the second video** (LLM [05]/[06], 2026-11-18): the same file in a second
     tab joined the first tab's upload. Both tabs showed one video link, and the second title overwrote the first.
     `cp` it into the scratchpad under a new name and upload that; check the two tabs show different links
@@ -80,7 +81,8 @@ What changed on LLM [04] (2026-11-11, 56:47 practical, the whole drill in one se
   feature" popup covered it once ("Got it"); then `setInputFiles` on `ytcp-uploads-file-picker input[type=file]`.
 - **Checks took ~25 min** and said "Checks are taking longer than usual to complete but are still running" for
   ~10 of them; waiting it out gave "Checks complete. No issues found." The upload stays Private (yt-dlp: "Private
-  video") until that Save, so captions and metadata wait for it. Captions were there right after the Save.
+  video") until that Save, so captions and metadata wait for it. Captions were there right after the Save. **Since LLM [10] don't wait
+  for the checks at all** (see above).
 - **The session channel had to be switched through the account menu** before the editor: a `/channel/<id>` URL
   does not do it (learning `2026-10-27-0359_studio-session-channel-can-differ-from-the-video.md`).
 - Entry: dry run + 2 batches (98 + 83 s for 58 cuts), diff identical, dialog 41:11 as computed from the end marker
