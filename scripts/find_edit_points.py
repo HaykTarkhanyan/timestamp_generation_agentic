@@ -314,11 +314,30 @@ def blip_flags(db: np.ndarray, thr: float, i0: int, i1: int) -> list[str]:
 
 # ---------------------------------------------------------------- cuts
 
-def silence_cuts(db, sound, thr, min_len, pad):
+def filler_groups(sound: np.ndarray, words: list[tuple[float, str]] | None) -> list[list[tuple[int, int]]]:
+    """Silence runs (frame indices) chained across a sound under HUM_MAX_SOUND_S that holds no real caption word,
+    only hums or lone filler words (FILLER, FILLER_WORD). words=None: no joining, one run per group."""
     a, b = runs(~sound)
+    if words is None:
+        return [[(s, e)] for s, e in zip(a, b)]
+    real = sorted(t for t, w in words if w and not FILLER.match(w) and not FILLER_WORD.match(w))
+    has_word = lambda p, q: bisect.bisect_right(real, q + 0.2) > bisect.bisect_left(real, p - 0.2)
+    groups = []
+    for s, e in ((s, e) for s, e in zip(a, b) if e - s >= 30):     # gaps under 0.3 s are part of the sound between
+        if groups and (s - groups[-1][-1][1]) / 100 < HUM_MAX_SOUND_S and not has_word(groups[-1][-1][1] / 100, s / 100):
+            groups[-1].append((s, e))
+        else:
+            groups.append([(s, e)])
+    return groups
+
+
+def silence_cuts(db, sound, thr, min_len, pad, words=None):
+    """A cut for every pause with min_len s of silence. With caption words, a pause runs on over a lone filler
+    ("Ըըը", "Հա") up to the next real word: the user cut those together on LLM [10] (DECISIONS #61)."""
     cuts = []
-    for s, e in zip(a, b):
-        run_len = (e - s) / 100
+    for g in filler_groups(sound, words):
+        s, e = g[0][0], g[-1][1]
+        run_len = sum(y - x for x, y in g) / 100
         if run_len < min_len:
             continue
         start, end = s / 100 + pad, e / 100 - pad
@@ -326,12 +345,15 @@ def silence_cuts(db, sound, thr, min_len, pad):
             start = 0.0
         if e == len(sound):
             end = len(sound) / 100
+        heard = [w for t, w in (words or []) if s / 100 - 0.2 <= t <= e / 100 + 0.2]
+        reason = f"{run_len:.1f} s of silence" + (f" + {' '.join(heard)}" if len(g) > 1 and heard else
+                                                  " + a short sound" if len(g) > 1 else "")
         cuts.append({
             "source": "silence", "kind": "safe", "default": True,
             "start": round(start, 2), "end": round(end, 2),
             "run_len": round(run_len, 2),
-            "reason": f"{run_len:.1f} s of silence",
-            "flags": blip_flags(db, thr, s, e),
+            "reason": reason,
+            "flags": [] if len(g) > 1 else blip_flags(db, thr, s, e),
         })
     return cuts
 
@@ -599,6 +621,8 @@ def timeline_data(x, data: dict, scuts: list[dict], rows, media: Path, wav: Path
 HUM_MAX_SOUND_S = 1.2      # a sound this short between two silences, with no real caption word, is a hum (DECISIONS #17)
 # caption "words" that are hums, not words; also capitalised at a sentence start ("Ըը") and with punctuation ("Ըհը,")
 FILLER = re.compile(r"^(ը+|ըհը|ըմ|հմ+|է+|ա+|մմ+|ըը+մ)[,.:;!?։՝՞]*$", re.IGNORECASE)
+# Lone words the user cuts together with the pause around them (LLM [10], DECISIONS #61): "Հա", "ու", "դե" ...
+FILLER_WORD = re.compile(r"^(հա|ու|էլ|դե|բան|օքեյ|ok|okay)[,.:;!?։՝՞]*$", re.IGNORECASE)
 
 
 def caption_words(vtt: str) -> list[tuple[float, str]]:
@@ -1849,12 +1873,24 @@ def speech_map(out_dir: Path, start: str, end: str, source: Path | None = None) 
         print(f"{fmt_t(row / 100, 0)}  " + "|".join(line[j:j + 10] for j in range(0, len(line), 10)))
 
 
-def analyse(out_dir: Path, min_silence: float, pad: float, source: Path | None = None) -> dict:
+def analyse(out_dir: Path, min_silence: float, pad: float, source: Path | None = None,
+            join_fillers: bool = True) -> dict:
     meta, x, db, floor, thr, sound = levels(out_dir, source)
     duration = len(x) / SR
 
-    cuts = silence_cuts(db, sound, thr, min_silence, pad)
-    log.info(f"{len(cuts)} silences >= {min_silence:g} s ({sum(c['run_len'] for c in cuts) / 60:.1f} min raw)")
+    words = None
+    if join_fillers:
+        vtts = sorted(out_dir.glob("*.hy.vtt"))
+        if len(vtts) > 1:
+            raise FileNotFoundError(f"more than one .hy.vtt in {out_dir}: {[v.name for v in vtts]}")
+        if vtts:
+            words = caption_words(vtts[0].read_text(encoding="utf-8"))
+        else:
+            log.warning("No captions yet: pauses are NOT joined across fillers. Rerun once the .hy.vtt is there.")
+    cuts = silence_cuts(db, sound, thr, min_silence, pad, words)
+    joined = sum("+" in c["reason"] for c in cuts)
+    log.info(f"{len(cuts)} pauses >= {min_silence:g} s of silence ({sum(c['run_len'] for c in cuts) / 60:.1f} min raw), "
+             f"{joined} of them across a filler or a short sound")
     cc_path = out_dir / "content_cuts.json"
     keeps = []
     if cc_path.exists():
@@ -1894,7 +1930,7 @@ def analyse(out_dir: Path, min_silence: float, pad: float, source: Path | None =
         log.info(f"{n} cuts unticked: they touch the {len(cam)} camera stretch(es) in {cam_path.name}")
     return {
         "video_id": meta["id"], "title": meta["title"], "duration": round(duration, 2),
-        "params": {"min_silence": min_silence, "pad": pad, "floor_db": round(floor, 1),
+        "params": {"min_silence": min_silence, "pad": pad, "floor_db": round(floor, 1), "join_fillers": words is not None,
                    "audio_source": audio_source(out_dir / "audio" / f"{meta['id']}_16k.wav"),
                    "threshold_db": round(thr, 1), "blip_s": BLIP_FRAMES / 100},
         "cuts": all_cuts,
@@ -1908,6 +1944,9 @@ def main():
     ap.add_argument("--output-dir", required=True, type=Path)
     ap.add_argument("--min-silence", type=float, help="shortest silence to cut, seconds (default 2.0)")
     ap.add_argument("--pad", type=float, help="pause left on each side of a cut, seconds (default 0.35)")
+    ap.add_argument("--no-join-fillers", action="store_true",
+                    help="cut each silence on its own instead of running a pause on over a lone filler "
+                         "('Ըըը', 'Հա'); the join is the user's own lectures' rule (DECISIONS #61)")
     ap.add_argument("--report-only", action="store_true", help="rebuild the page and clips from edit_points.json")
     ap.add_argument("--audio", type=Path,
                     help="the local recording that was uploaded (e.g. the Zoom download); "
@@ -1953,7 +1992,7 @@ def main():
     if args.report_only:
         data = json.loads(jpath.read_text(encoding="utf-8"))
     else:
-        data = analyse(out_dir, args.min_silence, args.pad, args.audio)
+        data = analyse(out_dir, args.min_silence, args.pad, args.audio, join_fillers=not args.no_join_fillers)
         jpath.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
 
     fps = video_fps(data, f"https://youtu.be/{data['video_id']}")

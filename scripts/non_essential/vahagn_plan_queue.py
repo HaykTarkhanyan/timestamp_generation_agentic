@@ -90,7 +90,7 @@ def main() -> None:
                     proxy_src.write_text(f"{lines[0]}\naudio: {audio}\n", encoding="utf-8")
                     log.info(f"{sec}: preview kept (raw {d_raw:.2f} s = high-passed {d_hp:.2f} s)")
         cmd = [sys.executable, "scripts/find_edit_points.py", "--output-dir", str(out), "--audio", str(audio),
-               "--min-silence", str(args.min_silence)]
+               "--min-silence", str(args.min_silence), "--no-join-fillers"]   # DECISIONS #61 is the user's own rule
         if not args.no_preview:
             cmd.append("--video-preview")
             if audio != raw:

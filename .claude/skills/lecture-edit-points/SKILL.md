@@ -148,6 +148,9 @@ edit to that file.
     now says how much digital silence was excluded; if a run still finds almost no pauses,
     suspect the floor first.
 - **Default minimum silence: 2 s** (the user's choice since LLM [10], 2026-12-12, DECISIONS #60; 3 s before).
+  **A pause runs on over a lone filler** ("Ըըը", "Հա", "ու", "դե") up to the next real word, by the captions
+  (DECISIONS #61, since LLM [11]): so run the analysis again once the `.hy.vtt` exists (it warns until then).
+  Other lecturers' plans pass `--no-join-fillers` (Vahagn's queue does), and keep `hum_join.py` for their hums.
   It is for the user's own lectures. Other lecturers keep their own limits, passed explicitly (Arnak, Papikian,
   Tserunyan, Vahagn: `--min-silence 4`; Ուղեղամպրոպ webinars: `--min-silence 3`). Each cut leaves 0.35 s of pause
   on each side. Expect the user to restore about 4 in 10 of the 2-3 s ones.

@@ -2,6 +2,35 @@
 
 Numbered, newest at the top. Superseded entries stay, marked as such.
 
+## 62. Uncut captions and the review pages stay out of git
+
+- **Decision:** A video's raw `transcript.txt`, its top-level `.vtt` and `edit_review/*.html` are git-ignored from now on;
+  lecture [10]'s were untracked (they stay on disk, the tools read them). `edited/` and `edited_predicted/` transcripts,
+  which only hold what the video keeps, stay in git.
+- **Date / status:** 2026-12-24, active (the user, Q5: "Remove and stop").
+- **Why:** this repo is public (`gh repo view`: PUBLIC), and the uncut captions hold the pre-lecture talk and the break,
+  which the cuts remove from the video: on [10] a student talking about their job before the lecture. The review pages
+  embed the same transcript.
+- **Alternatives rejected:** making the repo private (hides everything at once, breaks public links); leaving it;
+  rewriting the history (a force-push, never without an explicit ask). The 270+ older uncut transcripts stay tracked:
+  the answer covered [10] and new ones only.
+- **What would change this:** the user asking to clean the older ones or the history too.
+
+## 61. A pause cut runs on over a lone filler ("Ըըը", "Հա") up to the next real word
+
+- **Decision:** `find_edit_points.py` chains silence runs of 0.3 s+ across a sound under 1.2 s that holds no real caption
+  word, only hums (`FILLER`) or lone filler words (`FILLER_WORD`: հա, ու, էլ, դե, բան, օքեյ), and cuts the group when it has
+  2 s+ of silence in total. On by default; `--no-join-fillers` for other lecturers (Vahagn's queue passes it). Without
+  captions yet, it warns and cuts silences one by one.
+- **Date / status:** 2026-12-24, active (the user, Q6: "Yes, pre-tick them").
+- **Why:** on LLM [10] about 25 of the user's 37 new cuts held a lone filler between pauses. Scored on the final lists
+  of [08], [09], [10] (only pauses outside my content cuts): the join covers 81%, 78%, 69% of the user's short cuts against
+  42%, 62%, 23% without it, at about the same precision (64%, 85%, 100% of the proposals also cut by the user, against
+  67%, 85%, 100%). On [10] in full: 99 cuts, 90 inside the user's final cuts (91%), against 77 of 86 (90%) without it.
+- **Alternatives rejected:** unticked suggestions only (the user's Q6 pick was pre-ticked); a 1.5 s total (recall up to
+  85-88%, precision down to 31-54%); joining across sounds up to 1.6 s (no gain).
+- **What would change this:** the user restoring more than a third of the joined cuts on a lecture.
+
 ## 60. Pauses of 2 s and longer are cut by default in the user's own lectures (was 3 s)
 
 - **Decision:** `find_edit_points.py --min-silence` defaults to 2.0, so a cut plan pre-ticks every pause of 2 s+. Other
