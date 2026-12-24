@@ -978,6 +978,8 @@ LESSONS = [
     {"tag": "LLM 09", "title": "RAG: Rerank & Fuse", "title_size": 66, "draw": llm09_funnel, "out": "LLM09.png"},
     # The user, 2026-12-12 (Q2): c, the robot grading its own homework, over the report card and the wrong target.
     {"tag": "LLM 10", "title": "RAG: Evaluation", "title_size": 74, "draw": llm10_homework, "out": "LLM10.png"},
+    # 2026-12-24: Q8 unanswered, so my pick: b, the agent's loop (search_news, read_article, answer with sources).
+    {"tag": "LLM 11", "title": "RAG: News Search", "title_size": 74, "draw": llm11_agent, "out": "LLM11.png"},
 ]
 
 OPTIONS = {
