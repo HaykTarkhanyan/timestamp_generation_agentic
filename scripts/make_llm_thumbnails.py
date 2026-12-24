@@ -897,6 +897,63 @@ def llm10_homework(ax):
     ax.text(48, 48, "who checks the judge?", fontsize=38, color=CHARCOAL, va="center", **HAND)
 
 
+# Video 11, the RAG practical (recording of 2026-12-24; course repo llms/04_rag/12_news_search/, notebooks 1 and 2):
+# 20,546 Infocom articles, 25,797 chunks in Weaviate; recall@10 on 46 staff questions: words 0.23, first 5 letters 0.27,
+# meaning (ATE-2) 0.52, the best hybrid 0.52; the agent searches, reads articles and cites them.
+
+def llm11_haystack(ax):
+    """Illustration: a heap of newspapers, a magnifier on the one article that answers."""
+    pill(ax, 1250, 560, "Practical")
+    paper = emoji("\U0001F4F0", 140)
+    rng = np.random.default_rng(509)
+    for _ in range(46):                                             # the heap, wider at the bottom
+        y = rng.uniform(95, 430)
+        half = 330 - (y - 95) * 0.62
+        put_image(ax, paper, 330 + rng.uniform(-half * 0.85, half * 0.85), y, 62)
+    put_image(ax, emoji("\U0001F50D", 300), 430, 290, 190)         # magnifier over the heap
+    ax.text(700, 400, "20,546 articles", fontsize=40, color=CHARCOAL, va="center", **LATIN)
+    ax.text(700, 320, "one has the answer", fontsize=34, color=GREEN, va="center", **HAND)
+    ax.text(700, 250, "a year of Armenian news", fontsize=27, color="#7a7a7a", va="center", **HAND)
+    put_image(ax, emoji("\U0001F916", 300), 820, 135, 110)         # robot
+
+
+def llm11_agent(ax):
+    """Illustration: the agent's loop on the news archive: search, read, answer with sources."""
+    pill(ax, 1250, 560, "Practical")
+    put_image(ax, emoji("\U0001F916", 300), 140, 300, 190)         # robot
+    steps = [("search_news(...)", FLAG_BLUE), ("read_article(...)", ORANGE), ("answer [1] [2]", GREEN)]
+    for i, (label, color) in enumerate(steps):
+        y = 440 - i * 130
+        ax.add_patch(FancyBboxPatch((330, y - 42), 520, 84, boxstyle="round,pad=0,rounding_size=18", facecolor=color,
+                                    edgecolor="none", zorder=3))
+        ax.text(590, y, label, fontsize=32, color="white", ha="center", va="center", zorder=4, **MONO)
+        if i < 2:
+            ax.annotate("", xy=(590, y - 52), xytext=(590, y - 80),
+                        arrowprops=dict(arrowstyle="<|-", color=CHARCOAL, lw=3, mutation_scale=24))
+    paper = emoji("\U0001F4F0", 140)
+    for i, (dx, dy) in enumerate([(0, 0), (40, -30), (80, -60), (120, -90)]):
+        put_image(ax, paper, 990 + dx, 400 + dy, 90)
+    ax.text(1010, 200, "it writes its", fontsize=28, color=CHARCOAL, ha="center", va="center", **HAND)
+    ax.text(1010, 155, "own searches", fontsize=28, color=CHARCOAL, ha="center", va="center", **HAND)
+    ax.text(48, 45, "search a year of news, then cite it", fontsize=34, color=CHARCOAL, va="center", **HAND)
+
+
+def llm11_recall(ax):
+    """Plain: the notebook's own result, words against meaning on the 46 staff questions."""
+    pill(ax, 1250, 560, "Practical")
+    rows = [("words", 0.23, "#8a93a6"), ("first 5 letters", 0.27, "#8a93a6"), ("meaning (ATE-2)", 0.52, RED),
+            ("hybrid", 0.52, FLAG_BLUE)]
+    x0, scale = 420, 1300
+    ax.text(48, 520, "recall@10, 46 real questions", fontsize=30, color="#7a7a7a", va="center", **HAND)
+    for i, (name, v, color) in enumerate(rows):
+        y = 430 - i * 95
+        ax.text(x0 - 20, y, name, fontsize=32, color=CHARCOAL, ha="right", va="center", **LATIN)
+        ax.add_patch(FancyBboxPatch((x0, y - 32), v * scale, 64, boxstyle="round,pad=0,rounding_size=10",
+                                    facecolor=color, edgecolor="none", zorder=3))
+        ax.text(x0 + v * scale + 18, y, f"{v:.2f}", fontsize=32, color=CHARCOAL, va="center", **LATIN)
+    ax.text(48, 45, "20,546 Armenian news articles", fontsize=34, color=CHARCOAL, va="center", **HAND)
+
+
 LESSONS = [
     {"tag": "LLM 01", "title": "Tokenization", "draw": draw_llm01, "out": "LLM01.png"},
     # The user, 2026-11-10: "for thumbnails i like pikachu but pls notice that the ?? are out of the dialog box".
@@ -924,6 +981,10 @@ LESSONS = [
 ]
 
 OPTIONS = {
+    # 2026-12-24: the RAG practical; two illustrations (as picked for [08]-[10]) and the notebook's result drawn plainly.
+    "LLM11": [(name, {"tag": "LLM 11", "title": "RAG: News Search", "title_size": 74, "draw": draw})
+              for name, draw in [("llm11_a_haystack", llm11_haystack), ("llm11_b_agent", llm11_agent),
+                                 ("llm11_c_recall", llm11_recall)]],
     # 2026-12-12: illustrations from the start ([08] and [09] both ended on the illustrated round).
     "LLM10": [(name, {"tag": "LLM 10", "title": "RAG: Evaluation", "title_size": 74, "draw": draw})
               for name, draw in [("llm10_a_report", llm10_report), ("llm10_b_target", llm10_target),
