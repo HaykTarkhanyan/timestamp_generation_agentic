@@ -389,6 +389,26 @@ From my 30 cuts (37.5 min) plus 27 unticked suggestions to the user's 67 (23 cha
 - **The 7-minute tangent** (distillation, subliminal learning, emergent misalignment) stayed whole, as content tangents do.
 - Entry: dry run + 2 batches (68 + 76 s for 67 cuts), no frame shift this time, diff identical, saved by Claude under DECISIONS #58.
 
+## LLM [11] RAG practical (2026-12-24/25): the filler join holds, only 2 new cuts
+
+From my 91 cuts (23.0 min; 2 s pauses, DECISIONS #60, and pauses joined across a lone filler, #61) plus 3 unticked
+suggestions to the user's 93 (26 changed, 3 new, 1 removed), 91 after merging 56+57+58: 23.3 min removed, 1:24:58 ->
+1:01:40. Files: `output/2026-12-24_11-x-Large-Language-Models_pH8XdvcXvDg/studio_cuts_edited.txt` and `studio_cuts_to_enter.txt`.
+
+- **Every one of the 142 pause cuts stayed**, the 51 that run over a filler ("Ըըը", "Հա", "ու") included, and only **2 new
+  cuts** were added (1.1 and 1.4 s), against 37 on [10] and 24-73 on [05]-[09]. Most of the 26 changes move an edge by a few
+  frames. The two rules together cover what the user used to add by hand.
+- **Unticked hunts on screen:** the collection-object hunt (0:44:22, 20 s) was cut, the vector-store hunt (0:35:58) stayed
+  (its pauses went anyway). A search that ends on what it looked for can stay; the user decides by ear.
+- **The "PM dismissed him... I don't know who that is, of course" aside** (unticked) was cut in its second half: a pause cut
+  was pulled back over "I don't know who that is, of course, but".
+- **One pre-ticked "unsure what the screen shows" cut was shortened**: 0:22:16 now ends at 0:22:21.8, so "I don't know why it
+  shows the second part right away... but no, the next one we add too" stays. In a chunking walkthrough the remark explains
+  the screen; [04]'s "doubting the screen goes" is not absolute.
+- **Kept as planned:** the apology about the preparation at the start was cut, every failed hunt (plan B, the tools search, the
+  chunk dict, opening the plan page), every questions prompt and the students' lead-ins.
+- Entry: dry run + 3 batches (111 + 235 + 103 s for 91 cuts), no frame shift, diff identical, saved by Claude under DECISIONS #58.
+
 ## Arnak Dalalyan, lesson 10 (2026-10-20): silent writing goes, questions and one-word narration stay
 
 Another channel (Համալսարանական մաթեմատիկա), another lecturer, but the same reading of what a
