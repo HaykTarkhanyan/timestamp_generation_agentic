@@ -530,8 +530,20 @@ Present to the user:
 
 ## Last step: the line for the students' Telegram group
 
-Once the title and description are live, end with one line per video in a code block, for
-the user to paste into the students' Telegram group (asked for on ML50/ML51, 2026-10-15):
+Once the title and description are live and the chapters are checked on the new captions, end with one line per
+video in a code block (asked for on ML50/ML51, 2026-10-15) **and send the same line to the user's Telegram Saved
+Messages**, so they can forward it to the students' group from the phone (the user, LLM [11], 2026-12-25):
+
+```bash
+python ~/OneDrive/Desktop/00_notes/.claude/skills/telegram-saved-messages/scripts/send_to_saved.py --text "<the line>"
+```
+
+- One message per video, without asking: this is a standing step. The script can reach Saved Messages only (00_notes
+  DECISIONS #82, #96); never post to the group itself. Say in the reply that it was sent.
+- Send it even while the video is still unlisted, and say so: the user makes it public and forwards the line then.
+- If the send fails, show the error and put the line on the clipboard instead.
+
+The line's format:
 
 ```
 Lecture [50] Transfer Learning & Grad-CAM (36 min) - https://youtu.be/yBi1pbk4j2M
