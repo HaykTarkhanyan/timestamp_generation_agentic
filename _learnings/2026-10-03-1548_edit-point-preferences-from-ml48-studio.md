@@ -409,6 +409,25 @@ suggestions to the user's 93 (26 changed, 3 new, 1 removed), 91 after merging 56
   chunk dict, opening the plan page), every questions prompt and the students' lead-ins.
 - Entry: dry run + 3 batches (111 + 235 + 103 s for 91 cuts), no frame shift, diff identical, saved by Claude under DECISIONS #58.
 
+## LLM [12] voice in and out (2026-12-27): 17 of 19 new cuts are a lone hum between short pauses
+
+From my 50 cuts (21.3 min) plus 2 unticked suggestions to the user's 68 (17 changed, 19 new, 1 removed), 67 after merging
+54+55: 21.2 min removed, 1:11:06 -> 0:49:55. Files: `output/2026-12-27_12-x-Large-Language-Models_hchHetqdU40/studio_cuts_edited.txt`
+and `studio_cuts_to_enter.txt`.
+
+- **The new cuts (0.92-2.28 s) are nearly all one thing:** a sound of 0.5-0.8 s without a caption word ("im just saying hmmm")
+  between pauses that add up to 0.8-1.9 s, so under the 2 s total of DECISIONS #61. On [11] only 2 cuts were new; this lecture has
+  more hums. Better detection is parked in `DEFERRED_TODO.md` (2026-12-27), at the user's word.
+- **The abandoned explanation that ends in "no, sorry" stayed** (0:42:19, 25 s, my only removed cut); the user cut just the pauses
+  and hums inside it. Same as [08]'s restarts: offer these unticked.
+- **The apology about the preparation stayed** (0:13:56, "in a rush again, sorry"); only the hum before it went. On [11] it was cut.
+- **Scheduling was cut up to "according to my plan"** (1:08:14): the plan with its dates stayed, and so did the whole closing course
+  plan (unticked) and the slide remark at 0:57:13 (unticked). End a scheduling cut where the plan starts.
+- **Kept as planned:** the whole start with the student's project question (13 min), every questions prompt, the student's
+  lead-in, the internet warning, "I won't add my extra thoughts". The response pause in the live demo (0:16:05) stayed in.
+- Entry: this upload stores cuts one frame late (the second LLM one, after [09]): cut 1 came out as 0:13:17:19, deleted, entered
+  again with `--type-shift -1`.
+
 ## Arnak Dalalyan, lesson 10 (2026-10-20): silent writing goes, questions and one-word narration stay
 
 Another channel (Համալսարանական մաթեմատիկա), another lecturer, but the same reading of what a
