@@ -6,6 +6,8 @@ Topics cut from current work so they don't get lost. Newest at the top.
   not now").** Example, LLM [12] `hchHetqdU40`: the user cut 0:14:40:04 -> 0:14:41:02 (0.92 s) by hand, "im just saying
   hmmm". The audio there: 0.92 s of silence, a 0.48 s sound without a caption word, 0.36 s of silence. `find_edit_points.py`
   sees the hum, but skips the spot because its silences add up to 1.28 s and a pause cut needs 2 s in total (DECISIONS #61).
+  Second example, same lecture: 0:19:45:08 -> 0:19:46:10 (1.08 s), 0.76 s of silence, a 0.58 s "ըը" (this one is in the captions),
+  0.62 s of silence, 1.38 s in total. More of them: compare the user's final list of [12] with `studio_cuts_v1_plan.txt`.
   Only lowering that total is not the answer: 1.5 s was tried on [08]-[10] and precision fell to 31-54%. Ideas: a lower
   total only where a hum was found, or tell a hum from a word by its sound (steady pitch, no caption word). Score it on the user's
   final lists of [08]-[12] first.
