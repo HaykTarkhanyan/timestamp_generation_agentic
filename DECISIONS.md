@@ -2,6 +2,20 @@
 
 Numbered, newest at the top. Superseded entries stay, marked as such.
 
+## 63. "Done with the lecture" starts the after-class work: course repo first, thumbnail next, while Zoom processes
+
+- **Decision:** When the user says a lecture is over, Claude polishes the course repo (page, notes PDF, README row,
+  inbox), then drafts the thumbnail, and looks at Zoom every 10 minutes meanwhile. The video work starts when the
+  recording is ready. Steps: `lecture-edit-points` skill, "When the user says the lecture is done".
+- **Date / status:** 2026-12-27, active (the user: "when i say im done with lecture u first polish the repo do thumbail
+  while waitning").
+- **Why:** Zoom took about 37 min on LLM [04] and about 1 h on ML55, and none of this work needs the video. On LLM [12]
+  class ended about 11:12, Zoom still said "Processing..." at 11:21 and had the recording by 11:32; the page and the
+  picked thumbnail were pushed by then.
+- **Alternatives rejected:** page and thumbnail after the upload (as before: [11]'s link waited in the course repo's
+  inbox from 25 to 27 December); a separate skill (the Zoom steps already live in `lecture-edit-points`).
+- **What would change this:** recordings being ready right after class as a rule, or the user wanting the video first.
+
 ## 62. Uncut captions and the review pages stay out of git
 
 - **Decision:** A video's raw `transcript.txt`, its top-level `.vtt` and `edit_review/*.html` are git-ignored from now on;

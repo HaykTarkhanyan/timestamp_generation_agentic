@@ -1,6 +1,6 @@
 ---
 name: lecture-edit-points
-description: Find edit points in an UNEDITED lecture recording that is already on YouTube - dead air, "any questions?" followed by silence, logistics, thinking-aloud stretches, pre-lecture chat and the outro - review them by ear on a local page, and apply them in YouTube Studio's built-in Trim & cut editor. Use whenever the user says a video is unedited / raw, wants to "edit out", "cut", "trim" pointless parts or silences, asks for edit points or cut points, or wants the cuts entered in YouTube Studio (optionally via Playwright). Run it BEFORE the youtube-timestamps chapters for that video, since every cut shifts the times after it.
+description: Find edit points in an UNEDITED lecture recording that is already on YouTube - dead air, "any questions?" followed by silence, logistics, thinking-aloud stretches, pre-lecture chat and the outro - review them by ear on a local page, and apply them in YouTube Studio's built-in Trim & cut editor. Use whenever the user says a video is unedited / raw, wants to "edit out", "cut", "trim" pointless parts or silences, asks for edit points or cut points, or wants the cuts entered in YouTube Studio (optionally via Playwright). Run it BEFORE the youtube-timestamps chapters for that video, since every cut shifts the times after it. Also use it when the user says a lecture is over ("I'm done with the lecture", "just finished a lecture", "lecture done") - it starts the after-class routine, which polishes the course repo and drafts the thumbnail while Zoom prepares the recording.
 ---
 
 # Lecture edit points
@@ -18,9 +18,36 @@ fetch captions -> silence pass (audio) -> content cuts (LLM) -> review pages -> 
 (what the user changed in my ML48 cuts - the rules below come from it) and
 DECISIONS.md #2, #3 and #6.
 
-## Stage 0 (on request): from Zoom to YouTube
+## When the user says the lecture is done
 
-When the user asks for it (first time: ML55, 2026-10-28), Claude takes the Zoom cloud recording to
+The user, 2026-12-27: "when i say im done with lecture u first polish the repo do thumbail while waitning"
+(DECISIONS #63). Zoom needs from a few minutes to about an hour, so that time goes into the work that doesn't need
+the video. No need to ask whether to start.
+
+1. **Look at Zoom once** (Stage 0). Not ready: start a 10-minute background timer and look again each time it ends;
+   close the browser between looks. Ready: go to step 4 as soon as the step in hand is finished.
+2. **Polish the course repo** (`01_python_math_ml_course`; its `CLAUDE.md` and `CONVENTIONS.md` rule there):
+   - First see who else works in it: `git status`, the newest commits, `ListAgents`. Another session may already be
+     doing the after-class work (it was on LLM [12]); agree by message who takes which file.
+   - Commit the annotated `NN_topic_notes.pdf`. Never recompile over it.
+   - The lesson's page (`.qmd`): write it or add the lesson's section, and register a new page in `_quarto.yml`. Links
+     to slides, notes, notebook and code, the topics as a list, the lesson's own numbers, the notebook's homework. The
+     video is a plain-text `TBD` until it has its YouTube title.
+   - Audio or other files the page plays go under `resources:` in its front matter, or the live site gives a 404.
+   - The folder's row in `llms/README.md` (taught, with the date), and the notes in `_claude_inbox/`.
+   - Before pushing: the Armenian lint, `non_essential/check_links.py`, and a look at the rendered page in the browser.
+     Commit files by name, then push (the push builds the site).
+3. **Draft the thumbnail** (`lecture-thumbnails` skill): three drafts from the lesson's own results, open the overview
+   image, let the user pick with the interview tool, make the pick the final PNG. It is uploaded once the video exists.
+4. **When Zoom is ready:** Stage 0, then the stages below.
+5. **When the video has its title:** put the link on the page, and wherever else the course repo waits for it
+   (LLM [12]: three questions in `llms/interview_prep/app/interview_app/questions.json`).
+
+After steps 2 and 3, tell the user what went out and what still waits for the video.
+
+## Stage 0 (after class, or on request): from Zoom to YouTube
+
+As step 4 above, or when the user asks for it (first time: ML55, 2026-10-28), Claude takes the Zoom cloud recording to
 YouTube with Playwright: wait for Zoom to finish processing (us06web.zoom.us, the profile keeps the
 login), download the 1920x1080 MP4 to `C:\Users\hayk_\Downloads\` under Zoom's own name (the exact
 path is then known, no listing), upload it in Studio with a placeholder title like
