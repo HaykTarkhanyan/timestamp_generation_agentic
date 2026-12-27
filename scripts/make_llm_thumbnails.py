@@ -15,6 +15,7 @@ Usage:
 Runtime: ~2 s per thumbnail.
 """
 import argparse
+import json
 import logging
 import sys
 import time
@@ -954,6 +955,69 @@ def llm11_recall(ax):
     ax.text(48, 45, "20,546 Armenian news articles", fontsize=34, color=CHARCOAL, va="center", **HAND)
 
 
+# Video 12, voice in and out (recording of 2026-12-27; course repo llms/05_voice/, deck 12_voice): the first run answered
+# the Ararat question after 18.4 s of silence (slide 2); a cascade is ears, the agent of video 05 and a mouth (slide 7);
+# given 10 s of silence, Gemini 3 Flash wrote a paragraph on traditional Armenian cuisine (slide 44). The waves are the
+# real clips: thumbnails/assets/llm12_waves.json (question 2.3 s, answer 15.2 s), made from the course repo's WAV files.
+
+def wave(ax, name, x0, x1, cy, h, color, n=None):
+    """A clip's loudness as rounded bars between x0 and x1; n = how many bars."""
+    v = np.array(json.loads((ASSETS / "llm12_waves.json").read_text(encoding="utf-8"))[name])
+    if n:
+        v = np.array([part.max() for part in np.array_split(v, n)])
+    xs = np.linspace(x0, x1, len(v))
+    for x, a in zip(xs, v / v.max()):
+        half = max(h / 2 * a, 5)
+        ax.plot([x, x], [cy - half, cy + half], color=color, lw=6, solid_capstyle="round", zorder=4)
+
+
+def llm12_silence(ax):
+    """Illustration: a question, 18.4 s of nothing, the answer (the first run)."""
+    put_image(ax, emoji("\U0001F64B", 300), 125, 480, 140)         # raising hand
+    ax.text(215, 500, "Will Ararat be visible tomorrow?", fontsize=30, color=GREEN, va="center", **HAND)
+    cy = 265
+    wave(ax, "question", 60, 270, cy, 210, GREEN, n=15)
+    ax.plot([300, 930], [cy, cy], color="#8a93a6", lw=6, solid_capstyle="round", zorder=3)
+    ax.text(615, cy + 78, "18.4 s", fontsize=84, color=RED, ha="center", va="center", **LATIN)
+    ax.text(615, cy - 52, "of silence", fontsize=38, color=RED, ha="center", va="center", **HAND)
+    wave(ax, "answer", 960, 1220, cy, 210, FLAG_BLUE, n=18)
+    put_image(ax, emoji("\U0001F916", 300), 1135, 475, 150)        # robot
+    ax.text(48, 62, "right answer, far too late", fontsize=38, color=CHARCOAL, va="center", **HAND)
+
+
+def llm12_ears_mouth(ax):
+    """Illustration: the cascade, an ear and a mouth on the agent of video 05."""
+    cy = 330
+    wave(ax, "question", 55, 205, cy, 190, GREEN, n=11)
+    put_image(ax, emoji("\U0001F442", 300), 325, cy, 170)          # ear
+    put_image(ax, emoji("\U0001F916", 300), 640, cy, 250)          # robot
+    put_image(ax, emoji("\U0001F444", 300), 955, cy, 108)          # mouth
+    wave(ax, "answer", 1075, 1225, cy, 190, FLAG_BLUE, n=11)
+    for x0, x1 in [(415, 495), (785, 865)]:
+        ax.annotate("", xy=(x1, cy), xytext=(x0, cy),
+                    arrowprops=dict(arrowstyle="-|>", color=CHARCOAL, lw=5, mutation_scale=36))
+        ax.text((x0 + x1) / 2, cy + 48, "text", fontsize=27, color="#7a7a7a", ha="center", va="center", **HAND)
+    for x, label in [(325, "speech to text"), (640, "agent"), (955, "text to speech")]:
+        ax.text(x, 150, label, fontsize=30, color=CHARCOAL, ha="center", va="center", **LATIN)
+    ax.text(48, 55, "your agent, now out loud", fontsize=38, color=CHARCOAL, va="center", **HAND)
+
+
+def llm12_nothing(ax):
+    """Illustration: nothing to hear, so the model writes about Armenian cuisine (its real first words)."""
+    cy = 385
+    ax.plot([60, 420], [cy, cy], color="#8a93a6", lw=7, solid_capstyle="round", zorder=3)
+    ax.text(240, cy + 62, "10 s of silence", fontsize=34, color=CHARCOAL, ha="center", va="center", **HAND)
+    ax.annotate("", xy=(505, cy), xytext=(440, cy),
+                arrowprops=dict(arrowstyle="-|>", color=CHARCOAL, lw=5, mutation_scale=36))
+    put_image(ax, emoji("\U0001F916", 300), 610, cy, 170)          # robot
+    bubble(ax, 745, 250, 485, 270)
+    for i, line in enumerate(["\"Today we will", "talk about", "Armenian", "cuisine...\""]):
+        ax.text(785, 472 - i * 58, line, fontsize=33, color=RED, va="center", zorder=7, **LATIN)
+    put_image(ax, emoji("\U0001F372", 300), 1135, 315, 100)        # pot of food
+    ax.text(48, 150, "nobody said a word", fontsize=40, color=CHARCOAL, va="center", **HAND)
+    ax.text(48, 68, "speech to text writes what is likely", fontsize=32, color="#7a7a7a", va="center", **HAND)
+
+
 LESSONS = [
     {"tag": "LLM 01", "title": "Tokenization", "draw": draw_llm01, "out": "LLM01.png"},
     # The user, 2026-11-10: "for thumbnails i like pikachu but pls notice that the ?? are out of the dialog box".
@@ -983,6 +1047,10 @@ LESSONS = [
 ]
 
 OPTIONS = {
+    # 2026-12-27: three illustrations from the voice deck's own runs.
+    "LLM12": [(name, {"tag": "LLM 12", "title": "Voice AI", "draw": draw})
+              for name, draw in [("llm12_a_silence", llm12_silence), ("llm12_b_ears_mouth", llm12_ears_mouth),
+                                 ("llm12_c_nothing", llm12_nothing)]],
     # 2026-12-24: the RAG practical; two illustrations (as picked for [08]-[10]) and the notebook's result drawn plainly.
     "LLM11": [(name, {"tag": "LLM 11", "title": "RAG: News Search", "title_size": 74, "draw": draw})
               for name, draw in [("llm11_a_haystack", llm11_haystack), ("llm11_b_agent", llm11_agent),
