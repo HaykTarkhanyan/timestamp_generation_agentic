@@ -1044,6 +1044,8 @@ LESSONS = [
     {"tag": "LLM 10", "title": "RAG: Evaluation", "title_size": 74, "draw": llm10_homework, "out": "LLM10.png"},
     # The user, 2026-12-25 (Q8): a, the haystack of newspapers (b, the agent, was up for a few hours as my pick).
     {"tag": "LLM 11", "title": "RAG: News Search", "title_size": 74, "draw": llm11_haystack, "out": "LLM11.png"},
+    # The user, 2026-12-27 (Q1): b, the ear, the robot and the mouth, over 18.4 s of silence and the Armenian cuisine.
+    {"tag": "LLM 12", "title": "Voice AI", "draw": llm12_ears_mouth, "out": "LLM12.png"},
 ]
 
 OPTIONS = {
