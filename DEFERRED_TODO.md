@@ -2,6 +2,14 @@
 
 Topics cut from current work so they don't get lost. Newest at the top.
 
+- **2026-12-27 - Catch a lone "հմմ" between short pauses (user: "maybe in future we can have better detection for those, but
+  not now").** Example, LLM [12] `hchHetqdU40`: the user cut 0:14:40:04 -> 0:14:41:02 (0.92 s) by hand, "im just saying
+  hmmm". The audio there: 0.92 s of silence, a 0.48 s sound without a caption word, 0.36 s of silence. `find_edit_points.py`
+  sees the hum, but skips the spot because its silences add up to 1.28 s and a pause cut needs 2 s in total (DECISIONS #61).
+  Only lowering that total is not the answer: 1.5 s was tried on [08]-[10] and precision fell to 31-54%. Ideas: a lower
+  total only where a hum was found, or tell a hum from a word by its sound (steady pitch, no caption word). Score it on the user's
+  final lists of [08]-[12] first.
+
 - **2026-11-24 - umath transcript gaps (user, Q8: "we handle later").** `transcripts/umath/` has 308 usable of 496;
   188 have none usable: 59 where YouTube ran its speech recognition as Romanian/English/Turkish (`usable: false`;
   39 have audio language en-US, 13 unset, 6 hy) and 129 with no auto-caption track at all. Lists in
